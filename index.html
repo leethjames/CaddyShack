@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Caddy Shack — Trade Page</title>
+  <style>
+    :root{
+      --bg: #0a0c10;
+      --panel: #11141b;
+      --panel2: #0f1218;
+      --line: rgba(255,255,255,.08);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.62);
+      --muted2: rgba(255,255,255,.42);
+      --red: #e11d2e;
+      --red2:#ff3b4d;
+      --good:#22c55e;
+      --shadow: 0 16px 50px rgba(0,0,0,.55);
+      --radius: 18px;
+      --radius2: 14px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{ box-sizing:border-box; }
+    html, body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% -10%, rgba(225,29,46,.22), transparent 55%),
+        radial-gradient(900px 650px at 90% 10%, rgba(255,59,77,.10), transparent 55%),
+        linear-gradient(180deg, #07090d 0%, #0a0c10 40%, #07090d 100%);
+    }
+
+    a{ color: inherit; }
+
+    .wrap{
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 18px 44px;
+    }
+
+    .topbar{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      margin-bottom: 18px;
+    }
+
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      min-width: 260px;
+    }
+
+    /* UPDATED: badge now supports an image */
+    .badge{
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      overflow: hidden; /* important so the image clips to rounded corners */
+      background: linear-gradient(135deg, rgba(225,29,46,.95), rgba(255,59,77,.55));
+      box-shadow: 0 10px 28px rgba(225,29,46,.22);
+      display:grid;
+      place-items:center;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+    .badgeImg{
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* fills the badge nicely */
+      display: block;
+    }
+
+    .brand h1{
+      margin:0;
+      font-size: 18px;
+      line-height: 1.1;
+      letter-spacing: .2px;
+    }
+    .brand p{
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .controls{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .seg{
+      display:flex;
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    .seg input{ display:none; }
+    .seg label{
+      cursor:pointer;
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted);
+      user-select:none;
+      transition: .18s ease;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:999px;
+      background: rgba(255,255,255,.25);
+      transition:.18s ease;
+    }
+    .seg input:checked + label{
+      color: var(--text);
+      background: rgba(225,29,46,.18);
+      border: 1px solid rgba(225,29,46,.35);
+      box-shadow: 0 10px 25px rgba(225,29,46,.10);
+    }
+    .seg input:checked + label .dot{ background: var(--red2); }
+
+    .btn{
+      cursor:pointer;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      transition: .18s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+    }
+    .btn.primary{
+      border-color: rgba(225,29,46,.45);
+      background: rgba(225,29,46,.16);
+    }
+    .btn.primary:hover{
+      border-color: rgba(225,29,46,.70);
+      background: rgba(225,29,46,.22);
+    }
+    .btn.danger{
+      border-color: rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      color: rgba(255,255,255,.75);
+    }
+
+    .grid{
+      display:grid;
+      gap: 14px;
+      grid-template-columns: 1fr;
+    }
+
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .panelHeader{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      background: rgba(0,0,0,.15);
+    }
+    .panelHeader .title{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+      min-width: 240px;
+    }
+    .panelHeader .title strong{
+      font-size: 14px;
+      letter-spacing:.2px;
+    }
+    .panelHeader .title span{
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .panelBody{
+      padding: 16px;
+    }
+
+    .tradeMeta{
+      display:grid;
+      gap: 12px;
+      grid-template-columns: 1fr;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 820px){
+      .tradeMeta{ grid-template-columns: 1.1fr .9fr; }
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:7px;
+    }
+    .field label{
+      font-size: 12px;
+      color: var(--muted);
+    }
+    input[type="text"], textarea{
+      width:100%;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.30);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      outline:none;
+      transition:.18s ease;
+    }
+    input[type="text"]:focus, textarea:focus{
+      border-color: rgba(225,29,46,.55);
+      box-shadow: 0 0 0 4px rgba(225,29,46,.12);
+    }
+    textarea{
+      min-height: 88px;
+      resize: vertical;
+      line-height:1.35;
+    }
+
+    .teams{
+      display:grid;
+      gap: 14px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 980px){
+      .teams{ grid-template-columns: 1fr 1fr; }
+      .teams.three{ grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    .teamCard{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.08);
+      background:
+        radial-gradient(800px 240px at 20% 0%, rgba(225,29,46,.10), transparent 50%),
+        linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.05));
+      overflow:hidden;
+    }
+
+    .teamTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding: 14px 14px 10px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    .teamTop .teamNameWrap{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      flex: 1;
+    }
+
+    .teamTop .chip{
+      align-self:flex-start;
+      font-size: 11px;
+      color: rgba(255,255,255,.75);
+      border: 1px solid rgba(225,29,46,.45);
+      background: rgba(225,29,46,.10);
+      padding: 4px 8px;
+      border-radius: 999px;
+      letter-spacing:.25px;
+    }
+
+    .teamBody{
+      padding: 12px 14px 14px;
+    }
+
+    .offerHeader{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom: 10px;
+    }
+    .offerHeader strong{
+      font-size: 13px;
+      letter-spacing:.2px;
+    }
+    .offerHeader .hint{
+      font-size: 12px;
+      color: var(--muted2);
+    }
+
+    .rows{
+      display:flex;
+      flex-direction:column;
+      gap: 8px;
+    }
+
+    .row{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .row input{
+      flex:1;
+    }
+
+    .iconBtn{
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      color: rgba(255,255,255,.80);
+      cursor:pointer;
+      transition:.18s ease;
+      display:grid;
+      place-items:center;
+      user-select:none;
+    }
+    .iconBtn:hover{
+      border-color: rgba(225,29,46,.55);
+      background: rgba(225,29,46,.12);
+      transform: translateY(-1px);
+    }
+
+    .footerBar{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,.72);
+      border: 1px solid rgba(255,255,255,.10);
+      color: rgba(255,255,255,.92);
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.55);
+      opacity: 0;
+      pointer-events:none;
+      transition: .22s ease;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .toast.show{ opacity: 1; transform: translateX(-50%) translateY(-6px); }
+    .tick{
+      width: 18px; height:18px;
+      border-radius: 999px;
+      background: rgba(34,197,94,.18);
+      border: 1px solid rgba(34,197,94,.35);
+      display:grid;
+      place-items:center;
+      font-weight: 800;
+      color: rgba(34,197,94,.95);
+      font-size: 12px;
+    }
+
+    .small{
+      font-size:12px;
+      color: var(--muted2);
+      line-height:1.35;
+    }
+
+    .hidden{ display:none !important; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <!-- UPDATED: CS replaced with an image -->
+        <div class="badge">
+          <img src="./JamesHird.jpg" alt="James Hird" class="badgeImg" />
+        </div>
+
+        <div>
+          <h1>Caddy Shack — Trade Page</h1>
+          <p>Build 2-team or 3-team AFL Fantasy trades (players + picks) and copy to share.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="seg" role="tablist" aria-label="Trade type">
+          <input id="twoTeam" name="tradeType" type="radio" checked />
+          <label for="twoTeam" role="tab" aria-selected="true">
+            <span class="dot"></span> 2-Team Trade
+          </label>
+
+          <input id="threeTeam" name="tradeType" type="radio" />
+          <label for="threeTeam" role="tab" aria-selected="false">
+            <span class="dot"></span> 3-Team Trade
+          </label>
+        </div>
+
+        <button class="btn primary" id="copyBtn" type="button">📋 Copy Trade Summary</button>
+        <button class="btn danger" id="resetBtn" type="button">↺ Reset</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panelHeader">
+        <div class="title">
+          <strong>Trade Builder</strong>
+          <span>Team names are editable. Each team gets 7 lines by default (add up to 10).</span>
+        </div>
+        <div class="small" style="text-align:right;">
+          Tip: use “Pick 12”, “R3 Pick 5”, “Future 2nd”, “Cash Considerations 😉” etc.
+        </div>
+      </div>
+
+      <div class="panelBody">
+        <div class="tradeMeta">
+          <div class="field">
+            <label for="tradeTitle">Trade title (optional)</label>
+            <input id="tradeTitle" type="text" placeholder="e.g., Pre-season blockbuster" />
+          </div>
+          <div class="field">
+            <label for="commissioner">Proposed by (optional)</label>
+            <input id="commissioner" type="text" placeholder="e.g., Benny" />
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="notes">Notes / conditions</label>
+            <textarea id="notes" placeholder="Any conditions, timing, side notes…"></textarea>
+          </div>
+        </div>
+
+        <div id="teams" class="teams">
+          <!-- Team cards injected by JS -->
+        </div>
+
+        <div class="footerBar">
+          <div class="small">
+            Autosaves in your browser (local storage). You can paste the copied summary into Messenger/Slack/Docs.
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" id="downloadBtn" type="button">⬇️ Download .txt</button>
+            <button class="btn" id="clearSavedBtn" type="button">🧹 Clear Saved Draft</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite">
+    <div class="tick">✓</div>
+    <div id="toastText">Copied</div>
+  </div>
+
+  <script>
+    // ====== Config ======
+    const STORAGE_KEY = "caddyshack_trade_page_v1";
+    const DEFAULT_LINES = 7;
+    const MAX_LINES = 10;
+
+    const state = {
+      tradeType: "2", // "2" or "3"
+      tradeTitle: "",
+      commissioner: "",
+      notes: "",
+      teams: {
+        A: { name: "Team A", lines: [] },
+        B: { name: "Team B", lines: [] },
+        C: { name: "Team C", lines: [] },
+      }
+    };
+
+    // ====== Helpers ======
+    const $ = (sel) => document.querySelector(sel);
+    const el = (tag, attrs = {}, children = []) => {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === "class") node.className = v;
+        else if (k === "html") node.innerHTML = v;
+        else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2), v);
+        else node.setAttribute(k, v);
+      }
+      children.forEach(c => node.appendChild(c));
+      return node;
+    };
+
+    function showToast(text){
+      const t = $("#toast");
+      $("#toastText").textContent = text;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function sanitizeLine(s){
+      return (s || "").trim();
+    }
+
+    function ensureDefaultLines(teamKey){
+      const team = state.teams[teamKey];
+      if (!Array.isArray(team.lines)) team.lines = [];
+      while (team.lines.length < DEFAULT_LINES) team.lines.push("");
+      if (team.lines.length > MAX_LINES) team.lines = team.lines.slice(0, MAX_LINES);
+    }
+
+    function saveState(){
+      try{
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }catch(e){
+        // ignore
+      }
+    }
+
+    function loadState(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return;
+
+        // soft-merge
+        state.tradeType = (parsed.tradeType === "3" ? "3" : "2");
+        state.tradeTitle = parsed.tradeTitle || "";
+        state.commissioner = parsed.commissioner || "";
+        state.notes = parsed.notes || "";
+
+        for (const k of ["A","B","C"]) {
+          const t = parsed.teams?.[k];
+          if (t) {
+            state.teams[k].name = t.name || state.teams[k].name;
+            state.teams[k].lines = Array.isArray(t.lines) ? t.lines.slice(0, MAX_LINES) : [];
+          }
+          ensureDefaultLines(k);
+        }
+      }catch(e){
+        // ignore
+      }
+    }
+
+    // ====== UI Builders ======
+    function buildTeamCard(teamKey, label){
+      const team = state.teams[teamKey];
+      ensureDefaultLines(teamKey);
+
+      const nameInput = el("input", {
+        type: "text",
+        value: team.name,
+        "data-team": teamKey,
+        "aria-label": `${label} name`,
+        placeholder: `${label} (edit name)`
+      });
+
+      nameInput.addEventListener("input", (e) => {
+        state.teams[teamKey].name = e.target.value;
+        saveState();
+      });
+
+      const rowsWrap = el("div", { class: "rows", id: `rows-${teamKey}` });
+
+      function renderRows(){
+        rowsWrap.innerHTML = "";
+        state.teams[teamKey].lines.forEach((val, idx) => {
+          const input = el("input", {
+            type: "text",
+            value: val,
+            placeholder: idx === 0 ? "e.g., Player Name / Pick" : "Add another item…",
+            "aria-label": `${team.name} offering line ${idx+1}`
+          });
+
+          input.addEventListener("input", (e) => {
+            state.teams[teamKey].lines[idx] = e.target.value;
+            saveState();
+          });
+
+          const removeBtn = el("button", { class: "iconBtn", type: "button", title: "Remove line" });
+          removeBtn.textContent = "×";
+          removeBtn.addEventListener("click", () => {
+            if (state.teams[teamKey].lines.length <= 1) return;
+            state.teams[teamKey].lines.splice(idx, 1);
+            // keep at least DEFAULT_LINES visible-ish
+            if (state.teams[teamKey].lines.length < DEFAULT_LINES) state.teams[teamKey].lines.push("");
+            if (state.teams[teamKey].lines.length > MAX_LINES) state.teams[teamKey].lines = state.teams[teamKey].lines.slice(0, MAX_LINES);
+            renderRows();
+            saveState();
+          });
+
+          const row = el("div", { class: "row" }, [input, removeBtn]);
+          rowsWrap.appendChild(row);
+        });
+      }
+
+      const addBtn = el("button", { class: "btn", type: "button" });
+      addBtn.textContent = "＋ Add line";
+      addBtn.addEventListener("click", () => {
+        const lines = state.teams[teamKey].lines;
+        if (lines.length >= MAX_LINES) {
+          showToast(`Max ${MAX_LINES} lines reached`);
+          return;
+        }
+        lines.push("");
+        renderRows();
+        saveState();
+      });
+
+      const top = el("div", { class: "teamTop" }, [
+        el("div", { class: "teamNameWrap" }, [
+          el("div", { class: "chip" , html: label }),
+          nameInput
+        ]),
+        el("div", { style: "display:flex; gap:8px; align-items:center;" }, [
+          addBtn
+        ])
+      ]);
+
+      const body = el("div", { class: "teamBody" }, [
+        el("div", { class: "offerHeader" }, [
+          el("strong", { html: "Offering" }),
+          el("div", { class: "hint", html: "Players / picks / other" })
+        ]),
+        rowsWrap
+      ]);
+
+      const card = el("div", { class: "teamCard", id: `team-${teamKey}` }, [top, body]);
+
+      renderRows();
+      return card;
+    }
+
+    function renderTeams(){
+      const teamsWrap = $("#teams");
+      teamsWrap.innerHTML = "";
+
+      const isThree = state.tradeType === "3";
+      teamsWrap.classList.toggle("three", isThree);
+
+      teamsWrap.appendChild(buildTeamCard("A", "Team A"));
+      teamsWrap.appendChild(buildTeamCard("B", "Team B"));
+
+      if (isThree) {
+        teamsWrap.appendChild(buildTeamCard("C", "Team C"));
+      }
+    }
+
+    function applyMeta(){
+      $("#tradeTitle").value = state.tradeTitle;
+      $("#commissioner").value = state.commissioner;
+      $("#notes").value = state.notes;
+
+      $("#twoTeam").checked = state.tradeType === "2";
+      $("#threeTeam").checked = state.tradeType === "3";
+      renderTeams();
+    }
+
+    // ====== Export / Copy ======
+    function buildSummaryText(){
+      const title = sanitizeLine(state.tradeTitle);
+      const proposer = sanitizeLine(state.commissioner);
+      const notes = sanitizeLine(state.notes);
+
+      const teamsInPlay = state.tradeType === "3" ? ["A","B","C"] : ["A","B"];
+      const lines = [];
+
+      lines.push("CADDY SHACK — TRADE PROPOSAL");
+      lines.push("================================");
+      if (title) lines.push(`Title: ${title}`);
+      if (proposer) lines.push(`Proposed by: ${proposer}`);
+      lines.push("");
+
+      for (const k of teamsInPlay){
+        const team = state.teams[k];
+        const name = sanitizeLine(team.name) || `Team ${k}`;
+        const offers = (team.lines || [])
+          .map(sanitizeLine)
+          .filter(Boolean);
+
+        lines.push(`${name} offers:`);
+        if (!offers.length){
+          lines.push("  - (nothing listed yet)");
+        } else {
+          for (const item of offers) lines.push(`  - ${item}`);
+        }
+        lines.push("");
+      }
+
+      if (notes){
+        lines.push("Notes / conditions:");
+        lines.push(notes);
+        lines.push("");
+      }
+
+      lines.push("— End —");
+      return lines.join("\n");
+    }
+
+    async function copySummary(){
+      const text = buildSummaryText();
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast("Trade summary copied");
+      }catch(e){
+        // Fallback
+        const ta = el("textarea", { style: "position:fixed; left:-9999px; top:-9999px;" });
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("Trade summary copied");
+      }
+    }
+
+    function downloadTxt(){
+      const text = buildSummaryText();
+      const blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      const safeTitle = (sanitizeLine(state.tradeTitle) || "caddy-shack-trade")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
+
+      a.href = url;
+      a.download = `${safeTitle}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded .txt");
+    }
+
+    function resetAll(){
+      state.tradeType = "2";
+      state.tradeTitle = "";
+      state.commissioner = "";
+      state.notes = "";
+      state.teams.A = { name: "Team A", lines: [] };
+      state.teams.B = { name: "Team B", lines: [] };
+      state.teams.C = { name: "Team C", lines: [] };
+      ensureDefaultLines("A");
+      ensureDefaultLines("B");
+      ensureDefaultLines("C");
+      saveState();
+      applyMeta();
+      showToast("Reset complete");
+    }
+
+    function clearSaved(){
+      try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+      showToast("Saved draft cleared");
+    }
+
+    // ====== Wire up events ======
+    function bindEvents(){
+      $("#twoTeam").addEventListener("change", () => {
+        state.tradeType = "2";
+        saveState();
+        renderTeams();
+      });
+
+      $("#threeTeam").addEventListener("change", () => {
+        state.tradeType = "3";
+        ensureDefaultLines("C");
+        saveState();
+        renderTeams();
+      });
+
+      $("#tradeTitle").addEventListener("input", (e) => {
+        state.tradeTitle = e.target.value;
+        saveState();
+      });
+      $("#commissioner").addEventListener("input", (e) => {
+        state.commissioner = e.target.value;
+        saveState();
+      });
+      $("#notes").addEventListener("input", (e) => {
+        state.notes = e.target.value;
+        saveState();
+      });
+
+      $("#copyBtn").addEventListener("click", copySummary);
+      $("#downloadBtn").addEventListener("click", downloadTxt);
+      $("#resetBtn").addEventListener("click", resetAll);
+      $("#clearSavedBtn").addEventListener("click", clearSaved);
+    }
+
+    // ====== Init ======
+    loadState();
+    ensureDefaultLines("A");
+    ensureDefaultLines("B");
+    ensureDefaultLines("C");
+    applyMeta();
+    bindEvents();
+  </script>
+</body>
+</html>
